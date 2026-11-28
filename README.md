@@ -77,6 +77,8 @@ weights and the separate Rad-JEPA extraction environment.
 
 Raw and preprocessed medical images are not distributed with the repository. The experiments expect local LUNA16/LIDC-IDRI volumes and patient-level split CSVs. The same patient grouping and labels are used across all 10 folds.
 
+The fold assignments used in the paper are released in [`splits/`](splits/) (`luna16_classification_fold{0..9}.csv`). Fold `k` uses LUNA16 `subset{k}` as test set, `subset{k+1 mod 10}` as validation set and the other eight subsets for training. Each CSV lists all 888 LUNA16 scans with `seriesuid`, `lidc_id`, `split`, the scan-level label (`target`: 0 negative, 1 positive, 2 indeterminate and excluded) and the malignancy scores it was derived from; image paths are relative to `DATA_ROOT`. To use them, set `SPLITS_DIR=splits` or copy them to `data/processed/cv_splits/`. Trained model weights are available from the corresponding author upon reasonable request.
+
 Typical local paths are:
 
 ```text
