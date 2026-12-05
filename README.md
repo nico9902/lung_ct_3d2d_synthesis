@@ -1,6 +1,6 @@
-# Detection-Guided Adaptive 2D Synthesis for Lung CT
+# Detection-Guided Adaptive Surface Sampling for Patient-Level Malignancy-Suspicion Classification in Lung CT
 
-This repository contains the code for patient-level lung malignancy assessment from LUNA16/LIDC-IDRI CT volumes. The method uses a 3D nodule detector to guide the construction of a compact, patient-specific 2D representation that can be classified with standard 2D backbones.
+This repository contains the code for patient-level malignancy-suspicion classification from LUNA16/LIDC-IDRI CT volumes. The method uses a 3D nodule detector to guide the construction of a compact, patient-specific 2D representation that can be classified with standard 2D backbones.
 
 ## Method
 
@@ -10,12 +10,12 @@ The pipeline:
 2. detects candidate pulmonary nodules with CPMNetv2;
 3. retains the highest-confidence candidates at the selected operating point;
 4. converts candidate centers and contours into control points for an adaptive RBF surface;
-5. samples the CT volume along that surface to create a three-channel synthetic image; and
+5. samples the CT volume along that surface to create a three-channel sampled image; and
 6. predicts patient-level malignancy with a 2D classifier.
 
-![Detection-guided adaptive 2D synthesis pipeline](assets/figure2_method.png)
+![Detection-guided adaptive surface sampling pipeline](assets/figure2_method.png)
 
-*Figure 2. Detection-guided adaptive 2D synthesis. Detector candidates define the control points of the RBF surface; sampling the CT along this surface concentrates spatially separated abnormalities into one inspectable 2D representation.*
+*Figure 2. Detection-guided adaptive surface sampling. Detector candidates define the control points of the RBF surface; sampling the CT along this surface concentrates spatially separated abnormalities into one inspectable 2D representation.*
 
 ## Paper results
 
@@ -47,7 +47,7 @@ Adaptive RBF was the strongest evaluated configuration. Paired DeLong and exact 
 bash/                         Experiment launchers, one folder per src/ package (see bash/README.md)
 assets/                       Figures displayed in this README
 src/det/CPMNetv2/             3D nodule detector
-src/luna16_synthetic_2d/      Adaptive synthesis and 2D classifiers
+src/luna16_synthetic_2d/      Adaptive surface sampling and 2D classifiers
 src/luna16_slice_attention_2p5d/  Full-volume soft slice-attention baseline
 src/luna16_volume_3d/         3D ResNet18 volumetric baseline
 src/luna16_radjepa_3d/        Frozen Rad-JEPA-3D linear-probe baseline
@@ -85,7 +85,7 @@ Typical local paths are:
 data/raw/LUNA16/              raw LUNA16 subsets and annotations
 data/processed/               preprocessed volumes and masks (DATA_ROOT)
 data/processed/cv_splits/     patient-level fold CSVs (SPLITS_DIR)
-data/synthetic_2d/            generated synthetic 2D images (SYNTHETIC_ROOT)
+data/synthetic_2d/            sampled 2D images (SYNTHETIC_ROOT)
 data/2d_baselines/            MIP / central-slice baseline images
 outputs/                      checkpoints, predictions and metrics
 ```
@@ -138,7 +138,7 @@ stored 3.4; both scores yield the malignant class.
 
 ## Main experiments
 
-The principal detector-guided experiment uses CPMNetv2 candidates with probability threshold `0.50` and `top-k = 4`, followed by RBF synthesis and EfficientNetV2-S classification. It runs end to end with:
+The principal detector-guided experiment uses CPMNetv2 candidates with probability threshold `0.50` and `top-k = 4`, followed by RBF surface sampling and EfficientNetV2-S classification. It runs end to end with:
 
 ```bash
 bash bash/preprocessing/luna16_preprocessing.sh
